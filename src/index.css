@@ -31,6 +31,7 @@ body * {
   background-color: var(--vjs-callflow-rhs-bg);
   border-left: 1px solid #e6e8eb;
   box-shadow: -2px 0 5px rgba(0, 0, 0, 0.02);
+    overflow: auto;
 }
 
 .vjs-controls {
@@ -331,14 +332,14 @@ body * {
   line-height: 1.2;
 }
 
-.vjs-connector path {
-  stroke: #adb5bd;
-  stroke-width: 2px;
-  transition: stroke 0.2s;
+.vjs-connector-path {
+    stroke: #adb5bd;
+    stroke-width: 2px;
+    transition: stroke 0.2s;
 }
 
-.vjs-connector:hover path {
-  stroke: var(--vjs-callflow-blue);
+.vjs-connector:hover .vjs-connector-path {
+    stroke: var(--vjs-callflow-blue);
 }
 
 .vjs-connector-outline {
