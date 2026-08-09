@@ -3,6 +3,7 @@ import {
     GeneratedGridBackground,
     AnchorLocations,
     CONNECTOR_TYPE_ORTHOGONAL,
+    PLUGIN_TYPE_LINE_CROSSINGS,
     LassoPlugin,
     MiniviewPlugin,
     ControlsPlugin,
@@ -52,7 +53,8 @@ const renderOptions: VanillaSurfaceOptions = {
             options:{
                 container:document.querySelector<HTMLDivElement>('.vjs-controls')!
             }
-        }
+        },
+        PLUGIN_TYPE_LINE_CROSSINGS
     ],
     // mappings of edge/node types to appearance and behaviour
     view:viewOptions,
