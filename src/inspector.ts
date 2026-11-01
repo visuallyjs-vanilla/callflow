@@ -118,24 +118,29 @@ export class CallflowInspector extends VanillaInspector {
         // Handle Set Variables interactions
         this.container.addEventListener("click", (e: MouseEvent) => {
             const target = e.target as HTMLElement
-            const node = this.current as Vertex
+            const node = this.current[0] as Vertex | undefined
+            if (!node) return
 
             if (target.classList.contains("vjs-variable-add")) {
                 const nameInput = this.container.querySelector(".vjs-new-variable-name") as HTMLInputElement
                 const valueInput = this.container.querySelector(".vjs-new-variable-value") as HTMLInputElement
                 if (nameInput.value.length > 0 && valueInput.value.length > 0) {
-                    const variables = (node.data.variables || []).slice()
-                    variables.push({
-                        id: uuid(),
-                        name: nameInput.value,
-                        value: valueInput.value
-                    })
-                    this.render({ variables })
+                    const row = document.createElement('tr')
+                    const id = uuid()
+                    for (const [clazz, value] of [['vjs-variable-name-input', nameInput.value], ['vjs-variable-value-input', valueInput.value]]) {
+                        const cell = document.createElement('td')
+                        const input = document.createElement('input')
+                        input.className = clazz; input.type = 'text'; input.value = value; input.dataset.id = id
+                        cell.append(input); row.append(cell)
+                    }
+                    const cell = document.createElement('td'); const remove = document.createElement('button')
+                    remove.className = 'vjs-variable-delete'; remove.dataset.id = id; remove.textContent = '✖'; cell.append(remove); row.append(cell)
+                    const tbody = this.container.querySelector('tbody')!
+                    tbody.insertBefore(row, tbody.children[tbody.children.length - 2])
+                    nameInput.value = ''; valueInput.value = ''
                 }
             } else if (target.classList.contains("vjs-variable-delete")) {
-                const id = target.getAttribute("data-id")
-                const variables = (node.data.variables || []).filter((v: any) => v.id !== id)
-                this.render({ variables })
+                target.closest('tr')?.remove()
             } else if (target.classList.contains("vjs-save-variables")) {
                 const variables: Array<any> = []
                 this.container.querySelectorAll("tbody tr").forEach((tr) => {

@@ -1,12 +1,12 @@
-import { 
-    EVENT_TAP, 
-    type BrowserElement, 
-    DEFAULT, 
-    OVERLAY_VISIBILITY_HOVER, 
+import {
+    EVENT_TAP,
+    type BrowserElement,
+    DEFAULT,
+    OVERLAY_VISIBILITY_HOVER,
     PlainArrowOverlay,
-    AnchorLocations,
+
     type NodeEventCallbackPayload,
-    type PortEventCallbackPayload,
+
     type ViewSpec
 } from "@visuallyjs/browser-ui";
 import {

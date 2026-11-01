@@ -77,7 +77,7 @@ const renderOptions: VanillaSurfaceOptions = {
             selector: ".vjs-callflow-condition .vjs-edge-delete",
             callback: (mc: ModelEventCallbackPayload) => {
                 const node = mc.objectInfo.obj as any
-                const portId = mc.objectInfo.el.parentElement.getAttribute("data-vjs-port")
+                const portId = mc.objectInfo.el.parentElement!.getAttribute("data-vjs-port")
                 const port = node.getPort(portId)
                 if (port != null) {
                     mc.model.removePort(port)
@@ -109,7 +109,7 @@ const renderOptions: VanillaSurfaceOptions = {
             selector: ".vjs-callflow-condition span",
             callback: (mc: ModelEventCallbackPayload) => {
                 const node = mc.objectInfo.obj as any
-                const portId = mc.objectInfo.el.parentElement.getAttribute("data-vjs-port")
+                const portId = mc.objectInfo.el.parentElement!.getAttribute("data-vjs-port")
                 const port = node.getPort(portId)
                 if (port != null) {
                     mc.model.setSelection(port)
